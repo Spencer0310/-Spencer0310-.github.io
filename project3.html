@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 3: Two Scenes | Spencer Vandeberghe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="project1.html">Project 1</a>
+            <a href="project2.html">Project 2</a>
+            <a href="project3.html">Project 3</a>
+        </nav>
+        <div class="page-title">
+            <p class="eyebrow">CS 110 Project 3</p>
+            <h1>Two Scenes</h1>
+            <p class="hero-subtitle">Refactored code and a scene transition</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>About this project</h2>
+            <p>Project 3 starts with the scene from Project 2, waits three seconds, and then switches to a bigger, more detailed scene with extra houses, trees, clouds, a fence, and a row of flowers.</p>
+            <article class="info-card">
+                <h3>What changed from Project 2</h3>
+                <ul>
+                    <li>The one long <code>draw_scene</code> function became small functions that each do one job: <code>draw_grass</code>, <code>draw_sun</code>, <code>draw_cloud</code>, <code>draw_house</code>, <code>draw_tree</code>, <code>draw_fence</code>, and <code>draw_flower</code></li>
+                    <li>A new <code>place_shape</code> function replaces the repeated "move, set the color, draw" steps</li>
+                    <li>Hard-coded numbers became parameters (position, size, colors) or named constants</li>
+                    <li>The first scene looks identical to Project 2, and every new object is just one more function call</li>
+                </ul>
+            </article>
+            <p class="card-detail">Credit: I got help from Claude AI with the scene transition, as noted in the comments of the code below.</p>
+        </section>
+
+        <section class="content-section" id="output">
+            <h2>Output</h2>
+            <p>The original scene appears first. After a three-second pause it is replaced by the enhanced scene.</p>
+            <div class="canvas-wrap">
+                <canvas id="scene" width="1600" height="1200" role="img"
+                        aria-label="Output of the Project 3 turtle program"></canvas>
+            </div>
+            <p id="status" class="card-detail" aria-live="polite"></p>
+            <button type="button" class="button" id="replay">Replay drawing</button>
+        </section>
+
+        <section class="content-section" id="code">
+            <h2>Python source code</h2>
+            <p>This is the program I wrote, shown exactly as submitted. The picture above is drawn by the same steps, re-created in JavaScript so it runs in a web page.</p>
+            <pre class="code-block"><code>&#x27;&#x27;&#x27;
+CS110 Project 3
+Spencer Vandeberghe
+A small house with a tree on a grassy hill, a sun, a cloud, and
+a flower all under a light blue sky.
+I used Claude Ai to assist me in the 3 second transition from my origianl
+scene to a more enhanced and complex scene. I listed the prompt I gave to Claude Ai below.
+
+The scene was improved by adding two more houses in different colors and sizes. Three more
+clouds were added to the sky to make it more realistic. A nice brown fence built from repeated
+rectangles. Lastly, a row of small flowers was added to give the grassy area more detail.
+
+In Project 2, draw_scene was one long function full of repeated jump_to / pencolor and draw_x
+groups and coordinates. I split it into small functions with one job each, (draw_grass, draw_sun,
+draw_cloud, draw_house, draw_tree, draw_fence, draw_flower).
+I added a utility function, place_shape, that does the repeated &quot;move, set pen color, draw shape&quot;
+pattern all in one call. Hard-coded numbers became parameters (x, y, scale, colors) or named constants
+the same as Project 2 so the first scene looks identical. 
+
+&#x27;&#x27;&#x27;
+
+
+# loads the Turtle graphics module, which is a built-in library in Python
+import turtle
+import math
+
+def setup_turtle():
+    &quot;&quot;&quot;Initialize turtle with standard settings&quot;&quot;&quot;
+    t = turtle.Turtle()
+    t.speed(5)  # Fastest speed
+    screen = turtle.Screen()
+    screen.title(&quot;Turtle Graphics Assignment&quot;)
+    return t, screen
+
+
+def draw_rectangle(t, width, height, fill_color=None):
+    &quot;&quot;&quot;Draw a rectangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+def draw_square(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw a square with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(4):
+        t.forward(size)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_triangle(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw an equilateral triangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(3):
+        t.forward(size)
+        t.left(120)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_circle(t, radius, fill_color=None):
+    &quot;&quot;&quot;Draw a circle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    t.circle(radius)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_polygon(t, sides, size, fill_color=None):
+    &quot;&quot;&quot;Draw a regular polygon with given number of sides&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    angle = 360 / sides
+    for _ in range(sides):
+        t.forward(size)
+        t.right(angle)
+    if fill_color:
+        t.end_fill()
+
+def draw_curve(t, length, curve_factor, segments=10, fill_color=None):
+    &quot;&quot;&quot;
+    Draw a curved line using small line segments
+    
+    Parameters:
+    - t: turtle object
+    - length: total length of the curve
+    - curve_factor: positive for upward curve, negative for downward curve
+    - segments: number of segments (higher = smoother curve)
+    - fill_color: optional color to fill if creating a closed shape
+    &quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+        
+    segment_length = length / segments
+    # Save the original heading
+    original_heading = t.heading()
+    
+    for i in range(segments):
+        # Calculate the angle for this segment
+        angle = curve_factor * math.sin(math.pi * i / segments)
+        t.right(angle)
+        t.forward(segment_length)
+        t.left(angle)  # Reset the angle for the next segment
+    
+    # Reset to original heading
+    t.setheading(original_heading)
+    
+    if fill_color:
+        t.end_fill()
+        
+def jump_to(t, x, y):
+    &quot;&quot;&quot;Move turtle without drawing&quot;&quot;&quot;
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+ 
+ 
+# NEW CODE FOR PROJECT 3 (everything above is the unmodified starter code)
+
+
+# Section 1: Constants by replacing hard-coded values
+
+SKY_COLOR = &quot;skyblue&quot;
+PEN_SIZE = 2
+PAUSE_SECONDS = 3          # how long the first scene stays on screen
+GROUND_Y = -140            # y-coordinate where houses and trees stand
+ 
+# Each cloud is three overlapping circles: (x offset, y offset, radius)
+# measured from the cloud&#x27;s anchor point at scale 1.
+CLOUD_PUFFS = [(0, 0, 25), (30, 10, 32), (65, 0, 25)]
+ 
+ 
+
+# Section 2: Utility functions
+
+def place_shape(t, x, y, color, shape_fn, *shape_args):
+    &quot;&quot;&quot;Move to (x, y), set the pen color, and draw one filled shape.
+ 
+    shape_fn is one of the starter shape functions (draw_square,
+    draw_circle, ...). shape_args are its arguments after t and before
+    the fill color; the fill and pen color are both set to `color`
+    so the shape has no visible outline.
+    &quot;&quot;&quot;
+    jump_to(t, x, y)
+    t.pencolor(color)
+    shape_fn(t, *shape_args, color)
+ 
+ 
+
+# Section 3: Scene objects where the position is a parameter
+
+def draw_grass(t, x=-400, y=-100, width=800, height=300, color=&quot;forestgreen&quot;):
+    &quot;&quot;&quot;Draw the grassy ground as a big rectangle (x, y = top-left).&quot;&quot;&quot;
+    place_shape(t, x, y, color, draw_rectangle, width, height)
+ 
+ 
+def draw_sun(t, x, y, radius=40, color=&quot;yellow&quot;):
+    &quot;&quot;&quot;Draw a sun; (x, y) is the bottom of the circle.&quot;&quot;&quot;
+    place_shape(t, x, y, color, draw_circle, radius)
+ 
+ 
+def draw_cloud(t, x, y, scale=1.0, color=&quot;white&quot;):
+    &quot;&quot;&quot;Draw a cloud of three overlapping circles, anchored at (x, y).&quot;&quot;&quot;
+    for dx, dy, radius in CLOUD_PUFFS:
+        place_shape(t, x + dx * scale, y + dy * scale, color,
+                    draw_circle, radius * scale)
+ 
+ 
+def draw_house(t, x, y, size=120, wall=&quot;khaki&quot;, roof=&quot;firebrick&quot;,
+               door=&quot;saddlebrown&quot;, window=&quot;lightcyan&quot;):
+    &quot;&quot;&quot;Draw a house with roof, door and window.
+ 
+    (x, y) is the top-left corner of the walls. Every part is sized
+    relative to `size`, so one parameter scales the whole house.
+    &quot;&quot;&quot;
+    s = size / 120
+    place_shape(t, x, y, wall, draw_square, size)                    # walls
+    place_shape(t, x, y, roof, draw_triangle, size)                  # roof
+    place_shape(t, x + 45 * s, y - 70 * s, door,
+                draw_rectangle, 30 * s, 50 * s)                      # door
+    place_shape(t, x + 82 * s, y - 25 * s, window,
+                draw_square, 25 * s)                                 # window
+ 
+ 
+def draw_tree(t, x, y, scale=1.0, trunk=&quot;sienna&quot;, leaves=&quot;darkgreen&quot;):
+    &quot;&quot;&quot;Draw a tree; (x, y) is the top-left corner of the trunk.&quot;&quot;&quot;
+    place_shape(t, x, y, trunk, draw_rectangle, 20 * scale, 70 * scale)
+    place_shape(t, x + 10 * scale, y - 5 * scale, leaves,
+                draw_circle, 50 * scale)
+ 
+ 
+def draw_flower(t, x, y, scale=1.0, petals=&quot;hotpink&quot;, center=&quot;yellow&quot;):
+    &quot;&quot;&quot;Draw a hexagon flower with a round center, anchored at (x, y).&quot;&quot;&quot;
+    place_shape(t, x, y, petals, draw_polygon, 6, 15 * scale)
+    place_shape(t, x + 8 * scale, y - 14 * scale, center,
+                draw_circle, 6 * scale)
+ 
+ 
+def draw_fence(t, x, y, posts, post_color=&quot;peru&quot;):
+    &quot;&quot;&quot;Draw a fence of `posts` vertical boards joined by a rail.
+ 
+    (x, y) is the top-left corner of the first post.
+    &quot;&quot;&quot;
+    post_width, post_height, spacing = 8, 40, 25
+    # the rail goes behind the posts, so draw it first
+    rail_width = (posts - 1) * spacing + post_width
+    place_shape(t, x, y - 10, post_color, draw_rectangle, rail_width, 6)
+    for i in range(posts):
+        place_shape(t, x + i * spacing, y, post_color,
+                    draw_rectangle, post_width, post_height)
+ 
+ 
+
+# Section 4: Scenes figuring out what goes where
+
+def draw_original_scene(t):
+    &quot;&quot;&quot;Draw the Project 2 scene exactly as it was.&quot;&quot;&quot;
+    draw_grass(t)
+    draw_sun(t, 250, 150)
+    draw_cloud(t, -280, 140)
+    draw_house(t, -200, -20)
+    draw_tree(t, 100, -70)
+    draw_flower(t, -20, -170)
+ 
+ 
+def draw_enhanced_scene(t):
+    &quot;&quot;&quot;Draw a more populated scene: every original element plus extras.
+ 
+    Each new figure is just one more call to an existing helper.
+    &quot;&quot;&quot;
+    # --- Background: same grass and sun as before ---
+    draw_grass(t)
+    draw_sun(t, 250, 150)
+ 
+    # original cloud plus three of different sizes
+    for x, y, scale in [(-280, 140, 1.0), (60, 185, 0.7),
+                        (300, 50, 0.8), (-90, 105, 0.5)]:
+        draw_cloud(t, x, y, scale)
+ 
+    # original house plus two with different size and colors 
+    draw_house(t, -200, -20)
+    draw_house(t, -340, GROUND_Y + 90, size=90,
+               wall=&quot;lightsalmon&quot;, roof=&quot;midnightblue&quot;,
+               door=&quot;darkgreen&quot;, window=&quot;white&quot;)
+    draw_house(t, 180, GROUND_Y + 100, size=100,
+               wall=&quot;lavender&quot;, roof=&quot;darkslategray&quot;,
+               door=&quot;maroon&quot;, window=&quot;lightyellow&quot;)
+ 
+    # original tree plus a small and a medium one 
+    draw_tree(t, 100, -70)
+    draw_tree(t, -40, GROUND_Y + 42, scale=0.6, leaves=&quot;olivedrab&quot;)
+    draw_tree(t, 320, GROUND_Y + 49, scale=0.7, leaves=&quot;seagreen&quot;)
+ 
+    #  Brown Fence in front of the left houses 
+    draw_fence(t, -395, -125, posts=8)
+ 
+    # original flowers plus a row of different colors and sizes 
+    flowers = [(-20, -170, 1.0, &quot;hotpink&quot;), (-150, -215, 1.2, &quot;orchid&quot;),
+               (-60, -250, 0.8, &quot;orange&quot;), (60, -200, 1.0, &quot;red&quot;),
+               (140, -260, 1.3, &quot;violet&quot;), (230, -190, 0.9, &quot;gold&quot;),
+               (310, -240, 1.1, &quot;deeppink&quot;), (-300, -270, 1.0, &quot;tomato&quot;)]
+    for x, y, scale, color in flowers:
+        draw_flower(t, x, y, scale, petals=color)
+ 
+ 
+def draw_scene(t):
+    &quot;&quot;&quot;Draw the Project 2 scene, pause, then draw the enhanced scene&quot;&quot;&quot;
+    import time             # used only for the pause between the two scenes
+
+# INFORMATION FOR GRADER: Got Assistance from Claude.AI to help with scene transition. Prompt: &quot;How can I switch from one scene to another in my python turtle program?&quot;
+# Scene transition begins 3 seconds after first original scene from project2 is completely finished drawing.
+ 
+    # Set background color
+    screen = t.getscreen()
+    screen.bgcolor(SKY_COLOR)
+    t.pensize(PEN_SIZE)
+ 
+    # First scene exact same as original Project 2
+    draw_original_scene(t)
+    t.hideturtle()          # so the turtle isn&#x27;t on top of the finished scene
+    screen.update()
+    time.sleep(PAUSE_SECONDS)
+ 
+    # erase the first scene, then draw the enhanced version
+    t.clear()
+    draw_enhanced_scene(t)
+    t.hideturtle()
+ 
+ 
+# This is the main() function that starts off the execution
+def main():
+    t, screen = setup_turtle()
+    draw_scene(t)
+    screen.mainloop()
+ 
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+        </section>
+
+        <p class="back-link"><a href="index.html#projects">&larr; Back to all projects</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Spencer Vandeberghe · Made with HTML and CSS</p>
+    </footer>
+
+    <script src="turtle-lite.js"></script>
+    <script>
+
+const canvas = document.getElementById("scene");
+const status_text = document.getElementById("status");
+let run_id = 0;
+
+function jump_to(t, x, y) {
+    t.penup();
+    t.goto(x, y);
+    t.pendown();
+}
+
+function draw_rectangle(t, width, height, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    for (let i = 0; i < 2; i++) {
+        t.forward(width); t.right(90);
+        t.forward(height); t.right(90);
+    }
+    if (fill_color) t.end_fill();
+}
+
+function draw_square(t, size, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    for (let i = 0; i < 4; i++) { t.forward(size); t.right(90); }
+    if (fill_color) t.end_fill();
+}
+
+function draw_triangle(t, size, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    for (let i = 0; i < 3; i++) { t.forward(size); t.left(120); }
+    if (fill_color) t.end_fill();
+}
+
+function draw_circle(t, radius, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    t.circle(radius);
+    if (fill_color) t.end_fill();
+}
+
+function draw_polygon(t, sides, size, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    const angle = 360 / sides;
+    for (let i = 0; i < sides; i++) { t.forward(size); t.right(angle); }
+    if (fill_color) t.end_fill();
+}
+
+// Section 1: Constants
+const SKY_COLOR = "skyblue";
+const PEN_SIZE = 2;
+const PAUSE_SECONDS = 3;   // how long the first scene stays on screen
+const GROUND_Y = -140;     // y-coordinate where houses and trees stand
+
+// Each cloud is three overlapping circles: [x offset, y offset, radius]
+const CLOUD_PUFFS = [[0, 0, 25], [30, 10, 32], [65, 0, 25]];
+
+// Section 2: Utility function
+function place_shape(t, x, y, color, shape_fn, ...shape_args) {
+    jump_to(t, x, y);
+    t.pencolor(color);
+    shape_fn(t, ...shape_args, color);
+}
+
+// Section 3: Scene objects where the position is a parameter
+function draw_grass(t, x = -400, y = -100, width = 800, height = 300, color = "forestgreen") {
+    place_shape(t, x, y, color, draw_rectangle, width, height);
+}
+
+function draw_sun(t, x, y, radius = 40, color = "yellow") {
+    place_shape(t, x, y, color, draw_circle, radius);
+}
+
+function draw_cloud(t, x, y, scale = 1.0, color = "white") {
+    for (const [dx, dy, radius] of CLOUD_PUFFS) {
+        place_shape(t, x + dx * scale, y + dy * scale, color, draw_circle, radius * scale);
+    }
+}
+
+function draw_house(t, x, y, { size = 120, wall = "khaki", roof = "firebrick",
+                               door = "saddlebrown", window: win = "lightcyan" } = {}) {
+    const s = size / 120;
+    place_shape(t, x, y, wall, draw_square, size);                               // walls
+    place_shape(t, x, y, roof, draw_triangle, size);                             // roof
+    place_shape(t, x + 45 * s, y - 70 * s, door, draw_rectangle, 30 * s, 50 * s); // door
+    place_shape(t, x + 82 * s, y - 25 * s, win, draw_square, 25 * s);            // window
+}
+
+function draw_tree(t, x, y, scale = 1.0, { trunk = "sienna", leaves = "darkgreen" } = {}) {
+    place_shape(t, x, y, trunk, draw_rectangle, 20 * scale, 70 * scale);
+    place_shape(t, x + 10 * scale, y - 5 * scale, leaves, draw_circle, 50 * scale);
+}
+
+function draw_flower(t, x, y, scale = 1.0, { petals = "hotpink", center = "yellow" } = {}) {
+    place_shape(t, x, y, petals, draw_polygon, 6, 15 * scale);
+    place_shape(t, x + 8 * scale, y - 14 * scale, center, draw_circle, 6 * scale);
+}
+
+function draw_fence(t, x, y, posts, post_color = "peru") {
+    const post_width = 8, post_height = 40, spacing = 25;
+    // the rail goes behind the posts, so draw it first
+    const rail_width = (posts - 1) * spacing + post_width;
+    place_shape(t, x, y - 10, post_color, draw_rectangle, rail_width, 6);
+    for (let i = 0; i < posts; i++) {
+        place_shape(t, x + i * spacing, y, post_color, draw_rectangle, post_width, post_height);
+    }
+}
+
+// Section 4: Scenes
+function draw_original_scene(t) {
+    draw_grass(t);
+    draw_sun(t, 250, 150);
+    draw_cloud(t, -280, 140);
+    draw_house(t, -200, -20);
+    draw_tree(t, 100, -70);
+    draw_flower(t, -20, -170);
+}
+
+function draw_enhanced_scene(t) {
+    // Background: same grass and sun as before
+    draw_grass(t);
+    draw_sun(t, 250, 150);
+
+    // original cloud plus three of different sizes
+    for (const [x, y, scale] of [[-280, 140, 1.0], [60, 185, 0.7], [300, 50, 0.8], [-90, 105, 0.5]]) {
+        draw_cloud(t, x, y, scale);
+    }
+
+    // original house plus two with different size and colors
+    draw_house(t, -200, -20);
+    draw_house(t, -340, GROUND_Y + 90, { size: 90, wall: "lightsalmon", roof: "midnightblue",
+                                         door: "darkgreen", window: "white" });
+    draw_house(t, 180, GROUND_Y + 100, { size: 100, wall: "lavender", roof: "darkslategray",
+                                         door: "maroon", window: "lightyellow" });
+
+    // original tree plus a small and a medium one
+    draw_tree(t, 100, -70);
+    draw_tree(t, -40, GROUND_Y + 42, 0.6, { leaves: "olivedrab" });
+    draw_tree(t, 320, GROUND_Y + 49, 0.7, { leaves: "seagreen" });
+
+    // Brown fence in front of the left houses
+    draw_fence(t, -395, -125, 8);
+
+    // original flower plus a row of different colors and sizes
+    const flowers = [[-20, -170, 1.0, "hotpink"], [-150, -215, 1.2, "orchid"],
+                     [-60, -250, 0.8, "orange"], [60, -200, 1.0, "red"],
+                     [140, -260, 1.3, "violet"], [230, -190, 0.9, "gold"],
+                     [310, -240, 1.1, "deeppink"], [-300, -270, 1.0, "tomato"]];
+    for (const [x, y, scale, color] of flowers) {
+        draw_flower(t, x, y, scale, { petals: color });
+    }
+}
+
+async function run() {
+    const id = ++run_id;
+    const active = () => id === run_id;
+    const delay = prefers_reduced_motion ? 0 : 45;
+
+    const first = new Turtle();
+    first.pensize(PEN_SIZE);
+    draw_original_scene(first);
+
+    const second = new Turtle();
+    second.pensize(PEN_SIZE);
+    draw_enhanced_scene(second);
+
+    status_text.textContent = "Scene 1 of 2: the original scene from Project 2";
+    await play(canvas, SKY_COLOR, first.shapes, delay, active);
+    if (!active()) return;
+
+    await wait(PAUSE_SECONDS * 1000);
+    if (!active()) return;
+
+    status_text.textContent = "Scene 2 of 2: the enhanced scene";
+    await play(canvas, SKY_COLOR, second.shapes, delay, active);
+    if (active()) status_text.textContent = "Finished both scenes.";
+}
+
+document.getElementById("replay").addEventListener("click", run);
+run();
+
+    </script>
+</body>
+</html>

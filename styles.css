@@ -1,0 +1,291 @@
+/* Spencer Vandeberghe — CS110 Project 8 */
+
+
+/* Global styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --forest: #173b32;
+    --forest-light: #28584a;
+    --cream: #f5f2e9;
+    --paper: #fffdf7;
+    --ink: #24332e;
+    --muted: #68766f;
+    --accent: #d6a85d;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--cream);
+    position: relative;
+}
+
+/* Background image with transparency */
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(245, 242, 233, 0.92), rgba(245, 242, 233, 0.92)),
+                      url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+    z-index: -1;
+}
+
+.site-header {
+    background: var(--forest);
+    color: var(--paper);
+    padding: 1.25rem max(6%, calc((100% - 1080px) / 2)) 4rem;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.top-nav a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.top-nav a:hover,
+.top-nav a:focus {
+    color: var(--accent);
+}
+
+.hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent);
+    background: var(--forest-light);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+    color: #d7e1db;
+    font-size: 1.2rem;
+}
+
+.hero-intro {
+    margin-top: 0.75rem;
+    color: #eef1e9;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.content-section {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid #d8ddd4;
+}
+
+.content-section h2 {
+    color: var(--forest);
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.content-section h3 {
+    color: var(--forest);
+    margin-bottom: 0.35rem;
+}
+
+.info-card {
+    background: var(--paper);
+    border: 1px solid #e2e3d9;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+    box-shadow: 0 8px 24px rgba(23, 59, 50, 0.06);
+}
+
+.card-detail {
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+ul {
+    padding-left: 1.25rem;
+}
+
+.contact-list {
+    margin-top: 1rem;
+}
+
+a {
+    color: var(--forest-light);
+    text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus {
+    color: #8a5b15;
+}
+
+.site-footer {
+    background: var(--forest);
+    color: #e9eee8;
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        padding: 1rem 1.25rem 2.5rem;
+    }
+
+    .top-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.9rem 1.2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-photo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 1rem 1.25rem 3rem;
+    }
+}
+
+/* Projects */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.page-title {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.content-section code {
+    background: #eceee4;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.canvas-wrap {
+    margin-top: 1rem;
+    background: var(--paper);
+    border: 1px solid #e2e3d9;
+    border-radius: 8px;
+    padding: 0.75rem;
+    box-shadow: 0 8px 24px rgba(23, 59, 50, 0.06);
+}
+
+.canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.button {
+    margin-top: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    background: var(--forest);
+    color: var(--paper);
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.button:hover,
+.button:focus {
+    background: var(--forest-light);
+}
+
+.code-block {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    background: #10261f;
+    color: #e9eee8;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.content-section .code-block code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.back-link {
+    padding-top: 2rem;
+}
+
+/* 
+NOTE FOR GRADER: Had help from Google Gemini for some of the CSS styling.
+prompt: "Help me build a clean and well-organized resume format for my HTML file."

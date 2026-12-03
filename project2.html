@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 2: House on a Hill | Spencer Vandeberghe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="project1.html">Project 1</a>
+            <a href="project2.html">Project 2</a>
+            <a href="project3.html">Project 3</a>
+        </nav>
+        <div class="page-title">
+            <p class="eyebrow">CS 110 Project 2</p>
+            <h1>House on a Hill</h1>
+            <p class="hero-subtitle">A house, tree, cloud, sun, and flower</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>About this project</h2>
+            <p>For Project 2 I drew a small house with a tree on a grassy hill, a sun, a cloud made of three circles, and a flower, all under a light blue sky.</p>
+            <article class="info-card">
+                <h3>What I practiced</h3>
+                <ul>
+                    <li>Writing functions for each basic shape: rectangle, square, triangle, circle, and polygon</li>
+                    <li>A <code>jump_to</code> helper that moves the turtle without drawing a line</li>
+                    <li>Building a bigger picture from many small, reusable pieces</li>
+                    <li>Choosing coordinates so the shapes line up (for example, the door and window sit on the house wall)</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="content-section" id="output">
+            <h2>Output</h2>
+            <p>A house and tree on a grassy hill, drawn with Python turtle graphics.</p>
+            <div class="canvas-wrap">
+                <canvas id="scene" width="1600" height="1200" role="img"
+                        aria-label="Output of the Project 2 turtle program"></canvas>
+            </div>
+            <p id="status" class="card-detail" aria-live="polite"></p>
+            <button type="button" class="button" id="replay">Replay drawing</button>
+        </section>
+
+        <section class="content-section" id="code">
+            <h2>Python source code</h2>
+            <p>This is the program I wrote, shown exactly as submitted. The picture above is drawn by the same steps, re-created in JavaScript so it runs in a web page.</p>
+            <pre class="code-block"><code>&#x27;&#x27;&#x27;
+CS110 Project 2
+Spencer Vandeberghe
+A small house with a tree on a grassy hill, a sun, a cloud, and
+a flower all under a light blue sky.
+
+&#x27;&#x27;&#x27;
+
+
+# loads the Turtle graphics module, which is a built-in library in Python
+import turtle
+import math
+
+def setup_turtle():
+    &quot;&quot;&quot;Initialize turtle with standard settings&quot;&quot;&quot;
+    t = turtle.Turtle()
+    t.speed(5)  # Fastest speed
+    screen = turtle.Screen()
+    screen.title(&quot;Turtle Graphics Assignment&quot;)
+    return t, screen
+
+
+def draw_rectangle(t, width, height, fill_color=None):
+    &quot;&quot;&quot;Draw a rectangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+def draw_square(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw a square with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(4):
+        t.forward(size)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_triangle(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw an equilateral triangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(3):
+        t.forward(size)
+        t.left(120)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_circle(t, radius, fill_color=None):
+    &quot;&quot;&quot;Draw a circle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    t.circle(radius)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_polygon(t, sides, size, fill_color=None):
+    &quot;&quot;&quot;Draw a regular polygon with given number of sides&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    angle = 360 / sides
+    for _ in range(sides):
+        t.forward(size)
+        t.right(angle)
+    if fill_color:
+        t.end_fill()
+
+def draw_curve(t, length, curve_factor, segments=10, fill_color=None):
+    &quot;&quot;&quot;
+    Draw a curved line using small line segments
+    
+    Parameters:
+    - t: turtle object
+    - length: total length of the curve
+    - curve_factor: positive for upward curve, negative for downward curve
+    - segments: number of segments (higher = smoother curve)
+    - fill_color: optional color to fill if creating a closed shape
+    &quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+        
+    segment_length = length / segments
+    # Save the original heading
+    original_heading = t.heading()
+    
+    for i in range(segments):
+        # Calculate the angle for this segment
+        angle = curve_factor * math.sin(math.pi * i / segments)
+        t.right(angle)
+        t.forward(segment_length)
+        t.left(angle)  # Reset the angle for the next segment
+    
+    # Reset to original heading
+    t.setheading(original_heading)
+    
+    if fill_color:
+        t.end_fill()
+        
+def jump_to(t, x, y):
+    &quot;&quot;&quot;Move turtle without drawing&quot;&quot;&quot;
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+
+
+#YOU MUST add function calls in this draw_scence function defintion
+# to create your scence (No statements outside of function definiions)
+def draw_scene(t):
+    &quot;&quot;&quot;Draw a colorful scene with various shapes&quot;&quot;&quot;
+    # Set background color
+    screen = t.getscreen()
+    screen.bgcolor(&quot;skyblue&quot;)
+    t.pensize(2)
+
+    # Grass, big green rectangle covering the bottom half of screen
+    jump_to(t, -400, -100)
+    t.pencolor(&quot;forestgreen&quot;)
+    draw_rectangle(t, 800, 300, &quot;forestgreen&quot;)   
+
+    # Sun, Large yellow circle top right
+    jump_to(t, 250, 150)
+    t.pencolor(&quot;yellow&quot;)
+    draw_circle(t, 40, &quot;yellow&quot;)
+
+    # Cloud, 3 white circles slightly overlapping
+    jump_to(t, -280, 140)
+    t.pencolor(&quot;white&quot;)
+    draw_circle(t, 25, &quot;white&quot;)
+    jump_to(t, -250, 150)
+    t.pencolor(&quot;white&quot;)
+    draw_circle(t, 32, &quot;white&quot;)
+    jump_to(t, -215, 140)
+    t.pencolor(&quot;white&quot;)
+    draw_circle(t, 25, &quot;white&quot;)
+
+    # House Components Wall - Roof - Door - Window
+
+    # House Wall
+    jump_to(t, -200, -20)
+    t.pencolor(&quot;khaki&quot;)
+    draw_square(t, 120, &quot;khaki&quot;)
+
+    # Roof
+    jump_to(t, -200, -20)
+    t.pencolor(&quot;firebrick&quot;)
+    draw_triangle(t, 120, &quot;firebrick&quot;)
+
+    # Door
+    jump_to(t, -155, -90)
+    t.pencolor(&quot;saddlebrown&quot;)
+    draw_rectangle(t, 30, 50, &quot;saddlebrown&quot;)
+
+    # Window
+    jump_to(t, -118, -45)
+    t.pencolor(&quot;lightcyan&quot;)
+    draw_square(t, 25, &quot;lightcyan&quot;)
+
+    # Tree Components Trunk - Leaves
+
+    # Tree Trunk
+    jump_to(t, 100, -70)
+    t.pencolor(&quot;sienna&quot;)
+    draw_rectangle(t, 20, 70, &quot;sienna&quot;)
+
+    # Tree Leaves
+    jump_to(t, 110, -75)
+    t.pencolor(&quot;darkgreen&quot;)
+    draw_circle(t, 50, &quot;darkgreen&quot;)
+
+    # Flower
+    jump_to(t, -20, -170)
+    t.pencolor(&quot;hotpink&quot;)
+    draw_polygon(t, 6, 15, &quot;hotpink&quot;)
+    jump_to(t, -12, -184)
+    t.pencolor(&quot;yellow&quot;)
+    draw_circle(t, 6, &quot;yellow&quot;)
+
+    t.hideturtle()
+
+    
+# This is the main() function that starts off the execution
+def main():
+    t, screen = setup_turtle()
+    draw_scene(t)
+    screen.mainloop()
+
+# if this script is executed, call the main() function
+# meaning when is file is run directly
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+        </section>
+
+        <p class="back-link"><a href="index.html#projects">&larr; Back to all projects</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Spencer Vandeberghe · Made with HTML and CSS</p>
+    </footer>
+
+    <script src="turtle-lite.js"></script>
+    <script>
+
+const canvas = document.getElementById("scene");
+const status_text = document.getElementById("status");
+let run_id = 0;
+
+function jump_to(t, x, y) {
+    t.penup();
+    t.goto(x, y);
+    t.pendown();
+}
+
+function draw_rectangle(t, width, height, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    for (let i = 0; i < 2; i++) {
+        t.forward(width); t.right(90);
+        t.forward(height); t.right(90);
+    }
+    if (fill_color) t.end_fill();
+}
+
+function draw_square(t, size, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    for (let i = 0; i < 4; i++) { t.forward(size); t.right(90); }
+    if (fill_color) t.end_fill();
+}
+
+function draw_triangle(t, size, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    for (let i = 0; i < 3; i++) { t.forward(size); t.left(120); }
+    if (fill_color) t.end_fill();
+}
+
+function draw_circle(t, radius, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    t.circle(radius);
+    if (fill_color) t.end_fill();
+}
+
+function draw_polygon(t, sides, size, fill_color) {
+    if (fill_color) { t.fillcolor(fill_color); t.begin_fill(); }
+    const angle = 360 / sides;
+    for (let i = 0; i < sides; i++) { t.forward(size); t.right(angle); }
+    if (fill_color) t.end_fill();
+}
+
+function draw_scene(t) {
+    t.pensize(2);
+
+    // Grass, big green rectangle covering the bottom half of screen
+    jump_to(t, -400, -100);
+    t.pencolor("forestgreen");
+    draw_rectangle(t, 800, 300, "forestgreen");
+
+    // Sun, large yellow circle top right
+    jump_to(t, 250, 150);
+    t.pencolor("yellow");
+    draw_circle(t, 40, "yellow");
+
+    // Cloud, 3 white circles slightly overlapping
+    jump_to(t, -280, 140);
+    t.pencolor("white");
+    draw_circle(t, 25, "white");
+    jump_to(t, -250, 150);
+    t.pencolor("white");
+    draw_circle(t, 32, "white");
+    jump_to(t, -215, 140);
+    t.pencolor("white");
+    draw_circle(t, 25, "white");
+
+    // House wall
+    jump_to(t, -200, -20);
+    t.pencolor("khaki");
+    draw_square(t, 120, "khaki");
+
+    // Roof
+    jump_to(t, -200, -20);
+    t.pencolor("firebrick");
+    draw_triangle(t, 120, "firebrick");
+
+    // Door
+    jump_to(t, -155, -90);
+    t.pencolor("saddlebrown");
+    draw_rectangle(t, 30, 50, "saddlebrown");
+
+    // Window
+    jump_to(t, -118, -45);
+    t.pencolor("lightcyan");
+    draw_square(t, 25, "lightcyan");
+
+    // Tree trunk
+    jump_to(t, 100, -70);
+    t.pencolor("sienna");
+    draw_rectangle(t, 20, 70, "sienna");
+
+    // Tree leaves
+    jump_to(t, 110, -75);
+    t.pencolor("darkgreen");
+    draw_circle(t, 50, "darkgreen");
+
+    // Flower
+    jump_to(t, -20, -170);
+    t.pencolor("hotpink");
+    draw_polygon(t, 6, 15, "hotpink");
+    jump_to(t, -12, -184);
+    t.pencolor("yellow");
+    draw_circle(t, 6, "yellow");
+}
+
+async function run() {
+    const id = ++run_id;
+    const t = new Turtle();
+    draw_scene(t);
+    status_text.textContent = "Drawing...";
+    await play(canvas, "skyblue", t.shapes, prefers_reduced_motion ? 0 : 200, () => id === run_id);
+    if (id === run_id) status_text.textContent = "Finished drawing.";
+}
+
+document.getElementById("replay").addEventListener("click", run);
+run();
+
+    </script>
+</body>
+</html>

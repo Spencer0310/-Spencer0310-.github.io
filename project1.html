@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 1: Park Scene | Spencer Vandeberghe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="project1.html">Project 1</a>
+            <a href="project2.html">Project 2</a>
+            <a href="project3.html">Project 3</a>
+        </nav>
+        <div class="page-title">
+            <p class="eyebrow">CS 110 Project 1</p>
+            <h1>Park Scene</h1>
+            <p class="hero-subtitle">Tree, sun, road, grass, and a stop sign</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>About this project</h2>
+            <p>This was my first Python turtle program. It draws a park scene made of grass, a road, a sun, a tree, and a stop sign with a pole.</p>
+            <article class="info-card">
+                <h3>What I practiced</h3>
+                <ul>
+                    <li>Variables for colors and sizes, so each one can be changed in a single place</li>
+                    <li>A <code>for</code> loop to draw rectangles and the eight sides of the stop sign</li>
+                    <li>An <code>if</code>/<code>else</code> statement that picks the sun's color from its size</li>
+                    <li>Turtle commands such as <code>goto</code>, <code>begin_fill</code>, <code>circle</code>, and <code>write</code></li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="content-section" id="output">
+            <h2>Output</h2>
+            <p>A park scene drawn with Python turtle graphics.</p>
+            <div class="canvas-wrap">
+                <canvas id="scene" width="1600" height="1200" role="img"
+                        aria-label="Output of the Project 1 turtle program"></canvas>
+            </div>
+            <p id="status" class="card-detail" aria-live="polite"></p>
+            <button type="button" class="button" id="replay">Replay drawing</button>
+        </section>
+
+        <section class="content-section" id="code">
+            <h2>Python source code</h2>
+            <p>This is the program I wrote, shown exactly as submitted. The picture above is drawn by the same steps, re-created in JavaScript so it runs in a web page.</p>
+            <pre class="code-block"><code>&#x27;&#x27;&#x27;
+CS110 Project 1
+Spencer Vandeberghe
+October 7, 2026
+Park Scene incoporating Tree, Sun, Road, Grass and Stopsign
+&#x27;&#x27;&#x27;
+
+from turtle import *
+
+# Variables
+sky_color = &quot;skyblue&quot;
+grass_color = &quot;limegreen&quot;
+road_color = &quot;gray&quot;
+sign_color = &quot;red&quot;
+tree_trunk_color = &quot;brown&quot;
+tree_leaves_color = &quot;darkgreen&quot;
+sun_color = &quot;yellow&quot;
+
+road_width = 200
+tree_size = 200
+sun_size = 30
+
+# Set up Screen
+bgcolor(sky_color)
+speed(4)
+
+# Draw the grass
+penup()
+goto(-400, -100)
+pendown()
+color(grass_color)
+begin_fill()
+
+# Draw rectangle as grass
+for i in range(2):
+    forward(800)
+    left(90)
+    forward(300)
+    left(90)
+
+end_fill()
+
+# Draw the road
+penup()
+goto(-400, -100)
+pendown()
+color(road_color)
+begin_fill()
+
+for i in range(2):
+    forward(800)
+    right(90)
+    forward(road_width)
+    right(90)
+
+end_fill()
+
+# Sun changes color depending on size
+if sun_size &gt; 40:
+    sun_color = &quot;yellow&quot;
+else: 
+    sun_color = &quot;orange&quot;
+color(sun_color)
+
+# Draw the sun
+penup()
+goto(300, 240)
+pendown()
+color(sun_color)
+begin_fill()
+circle(sun_size)
+end_fill()
+
+# Draw the Tree Trunk
+penup()
+goto(-250, -90)
+pendown()
+color(tree_trunk_color)
+begin_fill()
+
+for i in range(2):
+    forward(40)
+    left(90)
+    forward(120)
+    left(90)
+
+end_fill()
+
+# Draw the tree leaves
+penup()
+goto(-270, 20)
+pendown()
+color(tree_leaves_color)
+begin_fill()
+circle(tree_size)
+end_fill()
+
+# Make Tree Leaves bigger
+
+penup()
+goto(-230, 30)
+pendown()
+begin_fill()
+circle(tree_size)
+end_fill()
+
+# Draw Red Stop Sign
+penup()
+goto(100, -20)
+pendown()
+color(sign_color)
+begin_fill()
+
+for i in range(8):
+    forward(70)
+    left(45)
+
+end_fill()
+
+# Write the word &quot;STOP&quot; on sign
+penup()
+goto(63, 25)
+color(&quot;white&quot;)
+write(&quot;STOP&quot;, font=(&quot;Arial&quot;, 55, &quot;bold&quot;))
+
+# Draw the stop sign pole
+penup()
+goto(130, -20)
+pendown()
+color(&quot;silver&quot;)
+begin_fill()
+
+for i in range(2):
+    forward(10)
+    right(90)
+    forward(120)
+    right(90)
+
+end_fill()
+
+hideturtle
+done()</code></pre>
+        </section>
+
+        <p class="back-link"><a href="index.html#projects">&larr; Back to all projects</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Spencer Vandeberghe · Made with HTML and CSS</p>
+    </footer>
+
+    <script src="turtle-lite.js"></script>
+    <script>
+
+const canvas = document.getElementById("scene");
+const status_text = document.getElementById("status");
+let run_id = 0;
+
+function build_scene() {
+    const t = new Turtle();
+
+    // Variables
+    const sky_color = "skyblue";
+    const grass_color = "limegreen";
+    const road_color = "gray";
+    const sign_color = "red";
+    const tree_trunk_color = "brown";
+    const tree_leaves_color = "darkgreen";
+    let sun_color = "yellow";
+
+    const road_width = 200;
+    const tree_size = 200;
+    const sun_size = 30;
+
+    // Draw the grass
+    t.penup(); t.goto(-400, -100); t.pendown();
+    t.color(grass_color);
+    t.begin_fill();
+    for (let i = 0; i < 2; i++) { t.forward(800); t.left(90); t.forward(300); t.left(90); }
+    t.end_fill();
+
+    // Draw the road
+    t.penup(); t.goto(-400, -100); t.pendown();
+    t.color(road_color);
+    t.begin_fill();
+    for (let i = 0; i < 2; i++) { t.forward(800); t.right(90); t.forward(road_width); t.right(90); }
+    t.end_fill();
+
+    // Sun changes color depending on size
+    if (sun_size > 40) { sun_color = "yellow"; } else { sun_color = "orange"; }
+    t.color(sun_color);
+
+    // Draw the sun
+    t.penup(); t.goto(300, 240); t.pendown();
+    t.color(sun_color);
+    t.begin_fill();
+    t.circle(sun_size);
+    t.end_fill();
+
+    // Draw the tree trunk
+    t.penup(); t.goto(-250, -90); t.pendown();
+    t.color(tree_trunk_color);
+    t.begin_fill();
+    for (let i = 0; i < 2; i++) { t.forward(40); t.left(90); t.forward(120); t.left(90); }
+    t.end_fill();
+
+    // Draw the tree leaves
+    t.penup(); t.goto(-270, 20); t.pendown();
+    t.color(tree_leaves_color);
+    t.begin_fill();
+    t.circle(tree_size);
+    t.end_fill();
+
+    // Make tree leaves bigger
+    t.penup(); t.goto(-230, 30); t.pendown();
+    t.begin_fill();
+    t.circle(tree_size);
+    t.end_fill();
+
+    // Draw red stop sign
+    t.penup(); t.goto(100, -20); t.pendown();
+    t.color(sign_color);
+    t.begin_fill();
+    for (let i = 0; i < 8; i++) { t.forward(70); t.left(45); }
+    t.end_fill();
+
+    // Write the word "STOP" on the sign
+    t.penup(); t.goto(63, 25);
+    t.color("white");
+    t.write("STOP", ["Arial", 55, "bold"]);
+
+    // Draw the stop sign pole
+    t.penup(); t.goto(130, -20); t.pendown();
+    t.color("silver");
+    t.begin_fill();
+    for (let i = 0; i < 2; i++) { t.forward(10); t.right(90); t.forward(120); t.right(90); }
+    t.end_fill();
+
+    return { turtle: t, background: sky_color };
+}
+
+async function run() {
+    const id = ++run_id;
+    const scene = build_scene();
+    status_text.textContent = "Drawing...";
+    await play(canvas, scene.background, scene.turtle.shapes,
+               prefers_reduced_motion ? 0 : 250, () => id === run_id);
+    if (id === run_id) status_text.textContent = "Finished drawing.";
+}
+
+document.getElementById("replay").addEventListener("click", run);
+run();
+
+    </script>
+</body>
+</html>

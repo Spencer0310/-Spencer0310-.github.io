@@ -1,20 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Me</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <h1>Welcome to My First Webpage!</h1>
-    <h2>About Me</h2>
-    <p>This is my first attempt at using CSS to style a web page.</p>
-    <img src="sample-image.jpg" alt="A picture I like" />
-    <ul>
-      <li>I like coding</li>
-      <li>I like learning HTML</li>
-    </ul>
-    <a href="https://www.google.com/">Visit Google</a>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Spencer Vandeberghe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="hero">
+            <img class="profile-photo" src="profile.jpg" alt="Portrait of Spencer Vandeberghe">
+            <div>
+                <p class="eyebrow">A little about me</p>
+                <h1>Spencer Vandeberghe</h1>
+                <p class="hero-subtitle">University of Oregon student</p>
+                <p class="hero-intro">Learning, growing, and building toward what's next.</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="content-section">
+            <p class="eyebrow">01 / About</p>
+            <h2>A little about me</h2>
+            <p>
+                Hi, I'm Spencer Vandeberghe. I'm eighteen years old. I'm a First-Year student at the University of Oregon.
+                I have lived in Eugene, Oregon all my life so when it came time to choose a university, the University of Oregon was an obvious choice for me. I'm interested
+                in learning new things, developing useful skills, and finding
+                opportunities to grow both personally and academically.
+            </p>
+        </section>
+
+        <section id="education" class="content-section">
+            <p class="eyebrow">02 / Education</p>
+            <h2>My education</h2>
+
+<!-- HIGH SCHOOL -->
+
+    <article class="info-card">
+        <h3>North Eugene High School</h3>
+        <p class="card-detail">Eugene, Oregon</p>
+        <p>High School Diploma</p>
+        <p>Graduated: 2026</p>
+    </article>
+
+<!-- UNIVERSITY -->
+
+            <article class="info-card">
+                <h3>University of Oregon</h3>
+                <p class="card-detail">Eugene, Oregon</p>
+                <p>Currently listed as a Business Major at the Lundquist College of Business, pursuing my undergraduate education and building a strong foundation for my future.</p>
+            </article>
+        </section>
+
+        <section id="skills" class="content-section">
+            <p class="eyebrow">03 / Skills</p>
+            <h2>What I'm learning</h2>
+            <div class="skills-grid">
+                <article class="info-card">
+                    <h3>Technical skills</h3>
+                    <ul>
+                        <li>HTML fundamentals</li>
+                        <li>CSS and page styling</li>
+                        <li>Working in Visual Studio Code</li>
+                        <li>Basic web page structure</li>
+                        <li>Python basics: functions, loops, and turtle graphics</li>
+                    </ul>
+                </article>
+                <article class="info-card">
+                    <h3>Personal skills</h3>
+                    <ul>
+                        <li>Leadership</li>
+                        <li>Teamwork</li>
+                        <li>Problem-solving</li>
+                        <li>Willingness to ask questions</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+                <section id="projects" class="content-section">
+            <p class="eyebrow">04 / Projects</p>
+            <h2>My projects</h2>
+            <p>Three programs from my CS 110 class. Each one is a Python turtle drawing, and each page shows the output next to the code.</p>
+            <div class="projects-grid">
+                <article class="info-card">
+                    <h3>Project 1: Park Scene</h3>
+                    <p class="card-detail">Python · Turtle graphics</p>
+                    <p>A park with grass, a road, a sun, a tree, and a stop sign, built with variables, loops, and an if/else statement.</p>
+                    <p><a href="project1.html">View project</a></p>
+                </article>
+                <article class="info-card">
+                    <h3>Project 2: House on a Hill</h3>
+                    <p class="card-detail">Python · Functions</p>
+                    <p>A house, tree, cloud, sun, and flower drawn with my own reusable shape functions.</p>
+                    <p><a href="project2.html">View project</a></p>
+                </article>
+                <article class="info-card">
+                    <h3>Project 3: Two Scenes</h3>
+                    <p class="card-detail">Python · Refactoring</p>
+                    <p>The Project 2 code, reorganized into small functions, with a transition to a bigger scene.</p>
+                    <p><a href="project3.html">View project</a></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <p class="eyebrow">05 / Contact</p>
+            <h2>Get in touch</h2>
+            <ul class="contact-list">
+                <li>Email: <a href="mailto:spencerv@uoregon.edu" title="Email Spencer Vandeberghe">spencerv@uoregon.edu</a></li>
+                <li>Phone: <a href="tel:541-505-2235" title="Call Spencer Vandeberghe">(541) 505-2235</a></li>
+                <li>Portfolio: <a href="https://github.com/" title="Visit GitHub">GitHub</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Spencer Vandeberghe · Made with HTML and CSS</p>
+    </footer>
+</body>
 </html>
